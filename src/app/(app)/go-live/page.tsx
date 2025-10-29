@@ -14,11 +14,7 @@ const schema = z.object({
   title: z.string().min(3, "Title is required"),
   category: z.string().min(1, "Choose a category"),
   audience: z.enum(["everyone", "followers", "following"]),
-  maxParticipants: z
-    .number({ invalid_type_error: "Enter a number" })
-    .int()
-    .min(2)
-    .max(1000),
+  maxParticipants: z.coerce.number().int().min(2).max(1000),
   enableVoice: z.boolean().default(true),
   enableVideo: z.boolean().default(true),
 });
@@ -140,8 +136,8 @@ export default function GoLivePage() {
                       min={2}
                       max={1000}
                       step={1}
-                      value={Number.isNaN(field.value as unknown as number) ? 0 : field.value}
-                      onChange={(e) => field.onChange(Number(e.target.value))}
+                      value={String(field.value ?? "")}
+                      onChange={(e) => field.onChange(e.target.value)}
                     />
                   </FormControl>
                   <FormDescription>Limit how many can join your room.</FormDescription>
